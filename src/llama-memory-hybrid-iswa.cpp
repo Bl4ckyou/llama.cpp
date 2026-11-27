@@ -137,8 +137,8 @@ llama_memory_context_ptr llama_memory_hybrid_iswa::init_update(llama_context * l
 }
 
 bool llama_memory_hybrid_iswa::get_can_shift() const {
-    // see llama_memory_hybrid::get_can_shift
-    return false;
+    // Shifting is trivially supported for recurrent
+    return mem_attn->get_can_shift();
 }
 
 void llama_memory_hybrid_iswa::clear(bool data) {
